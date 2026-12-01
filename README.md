@@ -15,7 +15,7 @@ A web app that lets team members ask questions about a codebase and get answers 
 - **Email notifications** — Resend integration sends users an email when their feedback is marked as done
 - **Knowledge dashboard** — stats overview with semantic search across all knowledge entries
 - **Maintenance mode** — flip one env var to show a "back soon" page to all users while deploying
-- **Blocked accounts** — list emails in `BLOCKED_EMAILS` to send them to a `/no-access` screen (pages redirect, APIs return 403)
+- **Blocked accounts** — list emails in `BLOCKED_EMAILS` to send them to a `/no-access` screen (pages redirect, APIs return 403). Add `:heerenveen` to an entry for the Heerenveen-vs-Ajax screen instead of the default courtroom one
 - **Admin panel** — manage users, repositories, review flagged conversations, and feedback
 - **Google OAuth** authentication for the app itself (or test-mode login for local dev)
 - **Session management** — process pool with max concurrency and queuing
@@ -81,7 +81,7 @@ CLAUDE_MAX_TURNS=25              # max tool-use turns per question
 # MAINTENANCE_MODE=true
 
 # Blocked accounts — comma-separated emails sent to the /no-access screen
-# BLOCKED_EMAILS=someone@example.com
+# BLOCKED_EMAILS=someone@example.com,fan@example.com:heerenveen
 
 # Test mode — skip Google OAuth, use simple email login
 # AUTH_TEST_MODE=true
