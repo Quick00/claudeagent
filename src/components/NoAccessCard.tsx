@@ -2,19 +2,10 @@
 
 import { useState } from 'react';
 import { signOut } from 'next-auth/react';
-import { toast } from 'sonner';
-import { Check, Copy, Gavel } from 'lucide-react';
+import { Gavel } from 'lucide-react';
+import CopyStatementDialog from '@/components/CopyStatementDialog';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
-import { copyText } from '@/lib/clipboard';
 import { ROUTES } from '@/lib/navigation';
 
 const CASE_FILE = [
@@ -34,20 +25,9 @@ export function apologyText(firstName: string): string {
   );
 }
 
-/** The `/no-access` screen for accounts listed in `BLOCKED_EMAILS`. */
+/** The default `/no-access` screen for accounts listed in `BLOCKED_EMAILS`. */
 export default function NoAccessCard({ firstName }: { firstName: string }) {
   const [apologyOpen, setApologyOpen] = useState(false);
-  const [copied, setCopied] = useState(false);
-  const apology = apologyText(firstName);
-
-  const copyApology = async () => {
-    if (await copyText(apology)) {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } else {
-      toast.error('Could not copy — select the text manually');
-    }
-  };
 
   return (
     <Card className="w-full max-w-md">
@@ -89,26 +69,13 @@ export default function NoAccessCard({ firstName }: { firstName: string }) {
         <p className="font-mono text-[11px] text-muted-foreground">Error 403: respect not found.</p>
       </CardContent>
 
-      <Dialog open={apologyOpen} onOpenChange={setApologyOpen}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{firstName}, to apologise, copy the text below</DialogTitle>
-            <DialogDescription>Then paste it in the lgd-talks chat.</DialogDescription>
-          </DialogHeader>
-          <blockquote className="rounded-lg border bg-muted px-4 py-3 text-sm leading-relaxed select-all">
-            {apology}
-          </blockquote>
-          <DialogFooter>
-            <Button variant="ghost" onClick={() => setApologyOpen(false)}>
-              Close
-            </Button>
-            <Button onClick={copyApology}>
-              {copied ? <Check /> : <Copy />}
-              {copied ? 'Copied' : 'Copy apology'}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      <CopyStatementDialog
+        open={apologyOpen}
+        onOpenChange={setApologyOpen}
+        title={`${firstName}, to apologise, copy the text below`}
+        statement={apologyText(firstName)}
+        copyLabel="Copy apology"
+      />
     </Card>
   );
 }

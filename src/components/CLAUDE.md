@@ -28,7 +28,9 @@ All components are React client components (`'use client'`).
 - `DialogOverlay.tsx` — Reusable modal/dialog overlay wrapper.
 - `ThemeProvider.tsx` — Dark/light mode provider.
 - `Providers.tsx` — Context providers wrapper (SessionProvider from next-auth, ThemeProvider, ApprovalGate).
-- `NoAccessCard.tsx` — The `/no-access` screen for blocked accounts. "Submit an apology" opens a dialog with a pre-written apology (addressed by first name) and a copy button, to paste into the lgd-talks chat.
+- `NoAccessCard.tsx` — The default (`courtroom`) `/no-access` screen for blocked accounts. "Submit an apology" opens a dialog with a pre-written apology (addressed by first name) and a copy button, to paste into the lgd-talks chat.
+- `HeerenveenNoAccessCard.tsx` — The `/no-access` screen for `BLOCKED_EMAILS` entries themed `heerenveen`: a fake VAR review, then "offside, head in the clouds", a Heerenveen-vs-Ajax trophy table (historical facts only), an appeal quiz VAR always rejects, and a confession to post in lgd-talks.
+- `CopyStatementDialog.tsx` — The copy-this-text-into-lgd-talks dialog both `/no-access` screens use.
 - `ApprovalGate.tsx` — Redirects signed-in-but-unapproved accounts to `/pending`. UI-level only; the API guards are what protect the data.
 
 ## Patterns
